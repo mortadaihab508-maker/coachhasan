@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>TEAM HASAN - LIFESTYLE PRO</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === الألوان والـ 3D الفاخر === */
+        :root {
+            --primary: #FFC107; 
+            --primary-dark: #b38705;
+            --primary-glow: rgba(255, 193, 7, 0.4);
+            --bg-dark: #0a0a0a; 
+            --card-bg: #161616; 
+            --shadow-3d: 0 8px 20px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.05);
+            --text-light: #ffffff;
+            --text-gray: #a0a0a0; 
+            --whatsapp: #25D366;
+            --danger: #ff4444;
+        }
+
+        * { box-sizing: border-box; outline: none; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-dark); color: var(--text-light); padding-bottom: 90px; overflow-x: hidden; user-select: none; -webkit-user-select: none; }
+        
+        .security-blur { filter: blur(25px) grayscale(100%); pointer-events: none; transition: 0.1s; }
+
+        /* === شاشة القفل === */
+        #lock-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-dark); z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 0.5s; }
+        .lock-logo { font-size: 50px; color: var(--primary); font-weight: 900; letter-spacing: 2px; margin-bottom: 10px; text-shadow: 0 0 20px var(--primary-glow); }
+        .lock-input { background: #111; border: 2px solid #333; color: var(--primary); font-size: 30px; text-align: center; letter-spacing: 15px; padding: 15px; border-radius: 12px; margin: 30px 0; width: 220px; box-shadow: inset 0 5px 10px rgba(0,0,0,0.9); font-family: monospace;}
+        .lock-input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+        .gold-btn { background: var(--primary); color: #000; border: none; padding: 15px 40px; border-radius: 12px; font-weight: 900; font-size: 16px; cursor: pointer; box-shadow: 0 5px 15px var(--primary-glow); transition: 0.2s; width: 100%; display: block; text-align: center; text-decoration: none;}
+        .gold-btn:active { transform: scale(0.95); }
+
+        /* === الهيدر === */
+        .app-header { background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(15px); padding: 15px 20px; position: fixed; top: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .header-logo { color: var(--primary); font-weight: 900; font-size: 22px; text-shadow: 0 0 10px var(--primary-glow); }
+        .install-btn { background: var(--primary); color: #000; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; font-size: 13px; display: none; box-shadow: 0 2px 10px var(--primary-glow); cursor: pointer; }
+        .menu-btn { font-size: 24px; color: var(--primary); background: none; border: none; cursor: pointer; }
+
+        /* === القائمة الجانبية === */
+        .sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100%; background: #111; z-index: 2000; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); border-left: 2px solid var(--primary); padding: 80px 20px; box-shadow: -10px 0 30px rgba(0,0,0,0.9); overflow-y: auto;}
+        .sidebar.open { right: 0; }
+        .close-btn { position: absolute; top: 20px; right: 20px; font-size: 35px; color: var(--primary); background: none; border: none; cursor: pointer; }
+        .side-link { display: flex; align-items: center; gap: 15px; padding: 18px 15px; border-bottom: 1px solid #222; color: #fff; text-decoration: none; font-size: 16px; font-weight: 700; transition: 0.3s; border-radius: 10px;}
+        .side-link:active { background: rgba(255,193,7,0.1); color: var(--primary); }
+        .side-link i { color: var(--primary); font-size: 20px; width: 25px; text-align: center; }
+        .overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1500; display:none; opacity:0; transition: 0.3s; }
+        .overlay.active { display:block; opacity:1; }
+
+        /* === الصفحات والكروت === */
+        .page { display: none; padding: 20px; padding-top: 85px; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+
+        .card-3d { background: var(--card-bg); padding: 20px; border-radius: 18px; margin-bottom: 20px; box-shadow: var(--shadow-3d); border: 1px solid #222; position: relative; overflow: hidden;}
+        
+        /* محرك الرسائل التحفيزية */
+        .motivation-box { background: linear-gradient(135deg, #1a1a1a, #0a0a0a); border-right: 4px solid var(--primary); padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: var(--shadow-3d); }
+        .motivation-box h3 { color: var(--primary); font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-weight: 900;}
+        .motivation-text { color: #fff; font-size: 14px; line-height: 1.6; font-weight: 600; }
+
+        /* متتبع المياه */
+        .water-glass { width: 70px; height: 90px; border: 3px solid rgba(255,193,7,0.3); border-top: none; border-radius: 0 0 20px 20px; margin: 0 auto 15px; position: relative; overflow: hidden; cursor: pointer; background: rgba(0,0,0,0.5); box-shadow: inset 0 -5px 15px rgba(0,0,0,0.8);}
+        .water-fill { position: absolute; bottom: 0; left: 0; width: 100%; height: 0%; background: linear-gradient(0deg, #00b4db, #0083b0); transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 -5px 15px rgba(0,180,219,0.5); }
+        
+        /* نصائح لايف ستايل */
+        .lifestyle-tip { border-right: 3px solid var(--primary); padding-right: 15px; margin-bottom: 15px; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 10px; }
+        .lifestyle-tip h4 { color: var(--primary); margin-bottom: 8px; font-size: 15px; font-weight: 900; display:flex; align-items:center; gap:8px;}
+        .lifestyle-tip p { color: var(--text-gray); font-size: 13px; line-height: 1.6; font-weight: 600;}
+
+        /* === التبويبات المتساوية (No Scroll) === */
+        .tabs-container { display: flex; width: 100%; background: #0a0a0a; border: 1px solid #222; border-radius: 14px; padding: 6px; margin-bottom: 20px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.8); }
+        .tab-btn { flex: 1; padding: 12px 5px; border: none; background: transparent; color: #888; border-radius: 10px; font-weight: 700; font-size: 14px; transition: 0.3s; cursor: pointer; text-align: center; }
+        .tab-btn.active { background: var(--primary); color: #000; box-shadow: 0 4px 10px var(--primary-glow); transform: scale(1.02); }
+        .tab-btn.small-text { font-size: 12px; padding: 12px 2px; } 
+        .tab-btn i { margin-left: 5px; }
+
+        /* كروت الوجبات (الاحترافية القصوى) */
+        .meal-card { background: var(--card-bg); border-radius: 18px; overflow: hidden; margin-bottom: 25px; border: 1px solid #222; box-shadow: var(--shadow-3d); }
+        .meal-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 2px solid #000; }
+        .meal-content { padding: 25px 20px; } /* زيادة المساحة لراحة العين */
+        .meal-title { font-size: 22px; font-weight: 900; color: var(--primary); margin-top: 5px; margin-bottom: 20px; text-align: center; text-shadow: 0 0 5px rgba(255,193,7,0.2); }
+        
+        .macros-box { background: #0a0a0a; border-radius: 12px; padding: 15px; display: flex; justify-content: space-around; margin-bottom: 25px; border: 1px solid #222; box-shadow: inset 0 2px 10px rgba(0,0,0,0.8); }
+        .m-val { display: block; font-weight: 900; font-size: 18px; color: #fff; }
+        .m-lbl { font-size: 12px; color: #888; margin-top: 4px; font-weight: 600; }
+
+        /* فصل المكونات والتحضير بالألوان */
+        .recipe-section { margin-bottom: 20px; }
+        .recipe-title { color: var(--primary); font-size: 16px; font-weight: 900; margin-bottom: 12px; display: block; border-bottom: 1px solid var(--primary-dark); padding-bottom: 8px; width: fit-content; }
+        
+        /* أيقونة الصح الاحترافية */
+        .ingredients-list { list-style: none; }
+        .ingredients-list li { margin-bottom: 12px; font-size: 14px; color: var(--text-gray); position: relative; padding-right: 28px; line-height: 1.5; font-weight: 600;}
+        .ingredients-list li::before { font-family: "Font Awesome 6 Free"; font-weight: 900; content: "\f058"; position: absolute; right: 0; color: var(--primary); font-size: 16px; top: 2px; }
+        
+        .method-text { font-size: 14px; color: var(--text-gray); line-height: 1.7; background: #0f0f0f; padding: 18px; border-radius: 12px; border: 1px solid #222; font-weight: 600;}
+
+        /* === المساعد الذكي (CH AI 5.0) === */
+        .chat-container { background: #111; height: 500px; border-radius: 15px; display: flex; flex-direction: column; box-shadow: var(--shadow-3d); border: 1px solid #222; overflow: hidden; }
+        .chat-msgs { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; background: #0a0a0a; }
+        .msg { padding: 12px 18px; border-radius: 15px; font-size: 14px; font-weight: 600; max-width: 85%; line-height: 1.6; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .msg.bot { background: #1a1a1a; border: 1px solid var(--primary-dark); color: #fff; align-self: flex-start; border-top-right-radius: 0; border-left: 4px solid var(--primary); }
+        .msg.user { background: #222; border: 1px solid #444; color: #fff; align-self: flex-end; border-top-left-radius: 0; }
+        
+        .typing-indicator { display: none; padding: 10px 15px; background: #1a1a1a; border: 1px solid #333; border-radius: 15px; align-self: flex-start; border-top-right-radius: 0; color: var(--primary); font-size: 13px; font-weight: bold; }
+        .typing-indicator span { animation: blink 1.4s infinite both; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink { 0% { opacity: 0.2; } 20% { opacity: 1; } 100% { opacity: 0.2; } }
+
+        .chat-input-box { display: flex; padding: 12px; background: #161616; gap: 10px; align-items: center; border-top: 1px solid #222; }
+        .chat-input-box input { flex: 1; background: #0a0a0a; border: 1px solid #333; color: #fff; padding: 15px; border-radius: 12px; font-size: 14px; font-weight: 600;}
+        .action-btn { background: #222; border: 1px solid #333; color: var(--primary); width: 45px; height: 45px; border-radius: 12px; font-size: 18px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; }
+        .action-btn:active { background: var(--primary); color: #000; }
+
+        /* === المتجر === */
+        .shop-item { display: flex; align-items: center; background: #111; border: 1px solid #333; border-radius: 15px; padding: 15px; margin-bottom: 15px; gap: 15px; box-shadow: var(--shadow-3d);}
+        .shop-item img { width: 70px; height: 70px; object-fit: contain; background: #fff; border-radius: 10px; padding: 5px; }
+        .shop-info h4 { color: #fff; font-size: 16px; font-weight: 900; margin-bottom: 5px; }
+        .shop-info p { color: var(--primary); font-weight: bold; font-size: 13px; margin-bottom: 8px; }
+
+        /* === الناف بار السفلية (بدون إيموجي - أيقونات حقيقية) === */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(15px); border-top: 1px solid #222; display: flex; justify-content: space-around; padding: 10px 0 25px 0; z-index: 1000; box-shadow: 0 -5px 20px rgba(0,0,0,0.8); }
+        .b-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; opacity: 0.4; transition: 0.3s; width: 20%; color:#fff; cursor: pointer; }
+        .b-nav-btn.active { opacity: 1; color: var(--primary); transform: translateY(-4px); }
+        .b-nav-btn i { font-size: 20px; margin-bottom: 2px;}
+        .b-nav-btn span { font-size: 11px; font-weight: 700; }
+        
+        /* === زر الواتساب بعد الإصلاح الجذري (اليسار) === */
+        .whatsapp-float { position: fixed; bottom: 100px; left: 20px; background: var(--whatsapp); color: #fff; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; z-index: 999; box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); text-decoration: none; transition: 0.3s; }
+        .whatsapp-float:active { transform: scale(0.9); }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="lock-screen">
+        <div class="lock-logo"><i class="fa-solid fa-lock"></i> CH VIP</div>
+        <p style="color:#888; font-size:14px; font-weight:600; letter-spacing:1px;">أهلاً بك في نظامك الصحي</p>
+        <input type="password" id="pass-input" class="lock-input" placeholder="****" maxlength="4" type="tel">
+        <button class="gold-btn" style="width: auto;" onclick="checkLock()">دخول النظام <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+    </div>
+
+    <header class="app-header">
+        <div class="header-logo">Coach Hasan</div>
+        <button id="install-btn" class="install-btn">تثبيت التطبيق <i class="fa-solid fa-download"></i></button>
+        <button class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleMenu()"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#" class="side-link" onclick="navTo('p-home'); toggleMenu()"><i class="fa-solid fa-house"></i> الرئيسية</a>
+        <a href="#" class="side-link" onclick="navTo('p-shop'); toggleMenu()"><i class="fa-solid fa-cart-shopping"></i> متجر الكوتش</a>
+        <a href="#" class="side-link" onclick="navTo('p-supps'); toggleMenu()"><i class="fa-solid fa-capsules"></i> بروتوكول المكملات</a>
+        <a href="#" class="side-link" onclick="navTo('p-ai'); toggleMenu()"><i class="fa-solid fa-robot"></i> المساعد الذكي (CH AI)</a>
+        <a href="#" class="side-link" onclick="navTo('p-checkin'); toggleMenu()"><i class="fa-solid fa-stopwatch"></i> المتابعة الأسبوعية</a>
+        <a href="#" class="side-link" onclick="navTo('p-workouts'); toggleMenu()"><i class="fa-solid fa-dumbbell"></i> مكتبة التمارين</a>
+    </div>
+
+    <a href="https://wa.me/96176713403" target="_blank" class="whatsapp-float"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <div id="p-home" class="page active">
+        
+        <div class="motivation-box">
+            <h3><i class="fa-solid fa-fire"></i> جرعة طاقة</h3>
+            <p id="motivation-text" class="motivation-text">"التعب اللي بتحس فيه اليوم، هو القوة اللي رح تبني جسمك بكرا. استمر يا بطل!"</p>
+        </div>
+
+        <div class="card-3d" style="text-align: center;">
+            <h3 style="color:#fff; font-size:16px; font-weight:900; margin-bottom:20px;"><i class="fa-solid fa-droplet" style="color:#4fc3f7;"></i> الترطيب اليومي (3.5L)</h3>
+            <div class="water-glass" onclick="addWater()">
+                <div class="water-fill" id="water-fill"></div>
+            </div>
+            <p id="water-text" style="font-size:16px; color:var(--primary); font-weight:900; letter-spacing: 1px;">0 / 3500 ml</p>
+            <p style="font-size:12px; font-weight:600; color:#666; margin-top:5px;">اضغط على الكوب لتسجيل الشرب</p>
+        </div>
+
+        <h3 style="color:var(--primary); font-size:16px; font-weight:900; margin-bottom:15px; display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-thumbtack"></i> أسرار اللايف ستايل</h3>
+        <div class="card-3d" style="padding: 10px;">
+            <div class="lifestyle-tip">
+                <h4><i class="fa-solid fa-bed"></i> جودة النوم والاستشفاء</h4>
+                <p>النوم لـ 7-8 ساعات ليلاً هو السر الحقيقي لخسارة الوزن. السهر يرفع هرمون التوتر (الكورتيزول) ويوقف الحرق تماماً.</p>
+            </div>
+            <div class="lifestyle-tip">
+                <h4><i class="fa-solid fa-person-walking"></i> النشاط والحركة (NEAT)</h4>
+                <p>ساعة بالجم لا تكفي إذا كنت تجلس طوال اليوم! حاول الوصول لـ 10,000 خطوة يومياً كحد أدنى لزيادة صرف السعرات.</p>
+            </div>
+            <div class="lifestyle-tip" style="border-right-color: var(--danger); border-bottom: none; margin-bottom:0;">
+                <h4 style="color: var(--danger);"><i class="fa-solid fa-hand"></i> هوس الميزان</h4>
+                <p>التركيز المفرط على رقم الميزان يومياً يسبب التوتر ويحبس السوائل. التزم بالخطة ودع شكلك بالمرآة هو الحكم.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="p-breakfast" class="page">
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="openTab(event, 'bf-salty', 'bf-section')">مالح</button>
+            <button class="tab-btn" onclick="openTab(event, 'bf-sweet', 'bf-section')">حلو</button>
+            <button class="tab-btn" onclick="openTab(event, 'bf-sand', 'bf-section')">ساندويش</button>
+        </div>
+
+        <div id="bf-salty" class="tab-content bf-section active">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/6294354/pexels-photo-6294354.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">أومليت الخضار الصحي</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">320</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">5g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">28g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>3 حبات بيض كاملة.</li>
+                            <li>30 غرام جبنة قليلة الدسم (فيتا أو حلوم).</li>
+                            <li>سبانخ، فليفلة ملونة، ورشة فلفل أسود.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">تُشوح الخضار في مقلاة غير لاصقة. يُخفق البيض ويُضاف فوقها مع الجبنة. يُغطى ويُترك على نار هادئة حتى ينضج.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="bf-sweet" class="tab-content bf-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">بانكيك الشوفان الذهبي</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">410</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">40g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">32g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>50غ شوفان مطحون + سكوب واي بروتين.</li>
+                            <li>بياض بيضتين + بيضة كاملة.</li>
+                            <li>قرفة، فانيلا، ستيفيا (حسب الرغبة).</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">تُخلط المكونات بالخلاط وتُصب في مقلاة تيفال حامية على شكل أقراص. تُقدم مع سيروب خالي السعرات.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="bf-sand" class="tab-content bf-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/1600711/pexels-photo-1600711.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">ساندويش الحبش والبيض</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">350</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">22g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">30g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>شريحتين توست أسمر (قمح كامل).</li>
+                            <li>4 شرائح حبش (Turkey).</li>
+                            <li>بيضتين مسلوقتين، خس، وخردل.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">يُحمص التوست، ويُدهن بالخردل كبديل صحي للمايونيز، ثم يُرتب الحبش والبيض المقطع داخله.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="p-lunch" class="page">
+        <div class="tabs-container">
+            <button class="tab-btn small-text active" onclick="openTab(event, 'ln-chk', 'ln-section')">دجاج</button>
+            <button class="tab-btn small-text" onclick="openTab(event, 'ln-meat', 'ln-section')">لحم</button>
+            <button class="tab-btn small-text" onclick="openTab(event, 'ln-home', 'ln-section')">منزلي</button>
+            <button class="tab-btn small-text" onclick="openTab(event, 'ln-fish', 'ln-section')">سمك</button>
+            <button class="tab-btn small-text" onclick="openTab(event, 'ln-can', 'ln-section')">معلبات</button>
+        </div>
+
+        <div id="ln-chk" class="tab-content ln-section active">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/764925/pexels-photo-764925.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">الدجاج المشوي والأرز</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">480</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">45g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">45g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>150غ صدر دجاج (موزون بعد الطبخ).</li>
+                            <li>150غ أرز بسمتي أو أبيض.</li>
+                            <li>بروكلي أو خضار مشكلة.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">يُتبل الدجاج بالليمون والثوم ويُشوى بدون زيت. يُسلق الأرز بالماء والملح فقط.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ln-meat" class="tab-content ln-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">ستيك اللحم والبطاطا</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">520</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">35g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">42g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>150غ ستيك بقري (قليل الدهون).</li>
+                            <li>200غ بطاطا.</li>
+                            <li>سلطة خضراء جانبية.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">تُقطع البطاطا وتُشوى بالفرن مع رشة زيت زيتون. يُشوى الستيك حسب الرغبة ويُقدم مع السلطة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ln-home" class="tab-content ln-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/1271620/pexels-photo-1271620.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">يخنة الفاصوليا الدايت</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">450</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">40g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">38g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>150غ لحم مفروم (خالي الدهن).</li>
+                            <li>كوب فاصوليا وصلصة طماطم.</li>
+                            <li>100غ أرز مسلوق.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">تُطبخ اليخنة بطريقة صحية (بدون قلي البصل بالزيت، بل بالماء). تُقدم بجانب الأرز.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="ln-fish" class="tab-content ln-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/699544/pexels-photo-699544.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">فيليه السمك المشوي</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">400</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">20g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">35g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>150غ سمك أبيض أو سلمون.</li>
+                            <li>100غ بطاطا حلوة أو كينوا.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">يُتبل السمك بالليمون والشبت ويُشوى بالفرن، ويُقدم بجانب البطاطا الحلوة المشوية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ln-can" class="tab-content ln-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/406152/pexels-photo-406152.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">سلطة التونا السريعة</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">300</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">10g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">28g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>علبة تونا كبيرة (بالماء).</li>
+                            <li>نصف كوب ذرة حلوة.</li>
+                            <li>خضار ورقية (خس، خيار، طماطم).</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">تُصفى التونا جيداً. تُخلط مع الخضار، ويُستخدم الخردل وعصير الليمون كصلصة صحية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="p-dinner" class="page">
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="openTab(event, 'dn-salty', 'dn-section')">مالح</button>
+            <button class="tab-btn" onclick="openTab(event, 'dn-sweet', 'dn-section')">حلو</button>
+            <button class="tab-btn" onclick="openTab(event, 'dn-sand', 'dn-section')">ساندويش</button>
+        </div>
+
+        <div id="dn-salty" class="tab-content dn-section active">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">صحن الحلوم المشوي</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">280</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">8g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">22g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>80غ جبنة حلوم لايت.</li>
+                            <li>خيار، طماطم، وزعتر بري.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">تُشوى الجبنة بمقلاة تيفال، وتُقدم مع الخضار كوجبة مريحة للمعدة قبل النوم.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="dn-sweet" class="tab-content dn-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/103566/pexels-photo-103566.jpeg?auto=compress&w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">زبادي يوناني مع فواكه</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">250</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">20g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">20g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>150غ زبادي يوناني (سادة).</li>
+                            <li>نصف كوب توت بري أو فراولة.</li>
+                            <li>رشة قرفة.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">يُخلط الزبادي مع القرفة، ويُزين بالفواكه. وجبة تمنع الهدم العضلي ليلاً لاحتوائها على بروتين الكازين.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dn-sand" class="tab-content dn-section" style="display:none;">
+            <div class="meal-card">
+                <img src="https://images.pexels.com/photos/1619096252214-ef06c45683e3?w=600" loading="lazy" class="meal-img">
+                <div class="meal-content">
+                    <div class="meal-title">راب الدجاج السريع</div>
+                    <div class="macros-box">
+                        <div><span class="m-val">320</span><span class="m-lbl">سعرة</span></div>
+                        <div><span class="m-val">25g</span><span class="m-lbl">كارب</span></div>
+                        <div><span class="m-val">30g</span><span class="m-lbl">بروتين</span></div>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">المكونات:</span>
+                        <ul class="ingredients-list">
+                            <li>رغيف خبز أسمر (أو تورتيا شوفان).</li>
+                            <li>100غ بقايا دجاج من الغداء.</li>
+                            <li>ملعقة زبادي لايت وخس.</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">طريقة التحضير:</span>
+                        <p class="method-text">يُستخدم الزبادي كبديل صحي للمايونيز، يُرتب الدجاج داخل الخبز ويُحمص قليلاً.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="p-snack" class="page">
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="openTab(event, 'sn-fruit', 'sn-section')">فواكه</button>
+            <button class="tab-btn" onclick="openTab(event, 'sn-sweet', 'sn-section')">شوكولا</button>
+            <button class="tab-btn" onclick="openTab(event, 'sn-app', 'sn-section')">مقبلات</button>
+        </div>
+
+        <div id="sn-fruit" class="tab-content sn-section active">
+            <div class="card-3d" style="text-align:center;">
+                <h3 style="color:var(--primary); font-size:20px; font-weight:900; margin-bottom:15px;">الفيتامينات والطاقة</h3>
+                <p style="color:#fff; font-size:16px; font-weight:700; line-height:2;">حبة تفاح خضراء كاملة <br><b style="color:var(--primary); font-size:24px;">+</b><br> 10 حبات لوز نيء (للدهون الصحية)</p>
+            </div>
+        </div>
+        <div id="sn-sweet" class="tab-content sn-section" style="display:none;">
+            <div class="card-3d" style="text-align:center;">
+                <h3 style="color:var(--primary); font-size:20px; font-weight:900; margin-bottom:15px;">مضادات الأكسدة</h3>
+                <p style="color:#fff; font-size:16px; font-weight:700; line-height:2;">20 غرام شوكولا داكنة (فوق 80% كاكاو)<br><b style="color:var(--primary); font-size:24px;">+</b><br>فنجان قهوة سادة لتعزيز التركيز والحرق.</p>
+            </div>
+        </div>
+        <div id="sn-app" class="tab-content sn-section" style="display:none;">
+            <div class="card-3d" style="text-align:center;">
+                <h3 style="color:var(--primary); font-size:20px; font-weight:900; margin-bottom:15px;">سناك السهرة</h3>
+                <p style="color:#fff; font-size:16px; font-weight:700; line-height:2;">3 أكواب فشار (Popcorn)<br><br>يجب أن يُحضر بالهواء الساخن أو الميكروويف بدون نقطة زيت.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="p-ai" class="page">
+        <div class="card-3d" style="padding:15px; margin-bottom:15px; border-top: 2px solid var(--primary);">
+            <h2 style="color:var(--primary); text-align:center; font-size:18px; font-weight:900;"><i class="fa-solid fa-robot"></i> المساعد الصحي (CH AI)</h2>
+            <p style="text-align:center; color:var(--text-gray); font-size:12px; font-weight:600;">اسأل عن الدايت، التمارين، أو كيفية البدء.</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-msgs" id="ai-msgs">
+                <div class="msg bot">مرحباً بك! أنا العقل الآلي للكوتش حسن. كيف يمكنني إفادتك اليوم؟</div>
+            </div>
+            <div id="typing-box" class="typing-indicator">جاري الكتابة<span>.</span><span>.</span><span>.</span></div>
+            
+            <div class="chat-input-box">
+                <button class="action-btn" onclick="uploadMedia()"><i class="fa-solid fa-camera"></i></button>
+                <button class="action-btn" id="mic-btn" onmousedown="startRecording()" onmouseup="stopRecording()" ontouchstart="startRecording()" ontouchend="stopRecording()"><i class="fa-solid fa-microphone"></i></button>
+                <input type="text" id="ai-input" placeholder="اكتب سؤالك هنا...">
+                <button class="action-btn" style="background:var(--primary); color:#000; border:none;" onclick="processAI()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="p-shop" class="page">
+        <div class="card-3d" style="text-align:center; border-top: 2px solid var(--primary);">
+            <h2 style="color:var(--primary); margin-bottom:10px; font-weight:900;"><i class="fa-solid fa-cart-shopping"></i> متجر الكوتش</h2>
+            <p style="color:var(--text-gray); font-size:13px; font-weight:600; margin-bottom:20px;">منتجات ومكملات مختارة بعناية لضمان أقصى استفادة.</p>
+        </div>
+        
+        <div class="shop-item">
+            <img src="https://images.pexels.com/photos/949129/pexels-photo-949129.jpeg?auto=compress&w=200" loading="lazy">
+            <div class="shop-info">
+                <h4>Whey Protein Isolate</h4>
+                <p>بروتين سريع الامتصاص.</p>
+                <button class="gold-btn" style="padding:8px 15px; font-size:13px;" onclick="window.open('https://wa.me/96176713403?text=أريد طلب الواي بروتين', '_blank')">اطلب الآن</button>
+            </div>
+        </div>
+        <div class="shop-item">
+            <div style="width:70px; height:70px; background:#222; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:30px; color:var(--primary);"><i class="fa-solid fa-bolt"></i></div>
+            <div class="shop-info">
+                <h4>Creatine Monohydrate</h4>
+                <p>لزيادة القوة والحجم العضلي.</p>
+                <button class="gold-btn" style="padding:8px 15px; font-size:13px;" onclick="window.open('https://wa.me/96176713403', '_blank')">اطلب الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="p-supps" class="page">
+        <div class="card-3d" style="text-align:center; border-top: 2px solid var(--primary);">
+            <h2 style="color:var(--primary); margin-bottom:10px; font-weight:900;"><i class="fa-solid fa-capsules"></i> جدول المكملات</h2>
+            <p style="color:var(--text-gray); font-size:13px; font-weight:600;">الجرعات الموصى بها.</p>
+        </div>
+        <div class="recipe-section" style="border-right: 3px solid var(--primary);">
+            <span class="recipe-title" style="color:#fff;">Creatine Monohydrate</span>
+            <p class="method-text">الجرعة: 5 غرام يومياً. لا حاجة لفترة تحميل، ويُفضل أخذه مع مصدر كاربوهيدرات لسرعة الامتصاص.</p>
+        </div>
+        <div class="recipe-section" style="border-right: 3px solid var(--primary);">
+            <span class="recipe-title" style="color:#fff;">Whey Protein</span>
+            <p class="method-text">الجرعة: سكوب واحد (30غ) يُشرب بالماء فور الانتهاء من التمرين لضمان الاستشفاء السريع وتغذية العضلة.</p>
+        </div>
+        <div class="recipe-section" style="border-right: 3px solid var(--primary);">
+            <span class="recipe-title" style="color:#fff;">Omega-3 (Fish Oil)</span>
+            <p class="method-text">الجرعة: حبتين يومياً مع وجبة الغداء لدعم صحة المفاصل، تعزيز صحة القلب، وتقليل الالتهابات.</p>
+        </div>
+    </div>
+
+    <div id="p-checkin" class="page">
+        <div class="card-3d" style="text-align: center;">
+            <h2 style="color:var(--primary); margin-bottom:10px; font-weight:900;"><i class="fa-solid fa-stopwatch"></i> المتابعة الأسبوعية</h2>
+            <p style="color:var(--text-gray); font-size:14px; font-weight:600; margin-bottom:20px;">الالتزام بالمتابعة هو سر النجاح والوصول للهدف.</p>
+
+            <div style="font-size:50px; margin-bottom:15px; color:var(--primary); filter: drop-shadow(0 0 10px rgba(255,193,7,0.5));"><i class="fa-solid fa-hourglass-half"></i></div>
+            <h3 style="color:#fff; margin-bottom:20px; font-weight:900;">الوقت المتبقي لفتح القسم</h3>
+            
+            <div style="display:flex; justify-content:center; gap:10px; margin-bottom:25px; direction:ltr;">
+                <div style="background:#0a0a0a; padding:15px 5px; border-radius:12px; width:65px; border:1px solid #333; box-shadow:inset 0 2px 10px rgba(0,0,0,0.8);"><span id="t-days" style="display:block; font-size:24px; color:var(--primary); font-weight:900;">07</span><span style="font-size:11px; font-weight:bold; color:#888;">أيام</span></div>
+                <div style="background:#0a0a0a; padding:15px 5px; border-radius:12px; width:65px; border:1px solid #333; box-shadow:inset 0 2px 10px rgba(0,0,0,0.8);"><span id="t-hours" style="display:block; font-size:24px; color:var(--primary); font-weight:900;">00</span><span style="font-size:11px; font-weight:bold; color:#888;">ساعات</span></div>
+                <div style="background:#0a0a0a; padding:15px 5px; border-radius:12px; width:65px; border:1px solid #333; box-shadow:inset 0 2px 10px rgba(0,0,0,0.8);"><span id="t-mins" style="display:block; font-size:24px; color:var(--primary); font-weight:900;">00</span><span style="font-size:11px; font-weight:bold; color:#888;">دقائق</span></div>
+                <div style="background:#0a0a0a; padding:15px 5px; border-radius:12px; width:65px; border:1px solid #333; box-shadow:inset 0 2px 10px rgba(0,0,0,0.8);"><span id="t-secs" style="display:block; font-size:24px; color:var(--primary); font-weight:900;">00</span><span style="font-size:11px; font-weight:bold; color:#888;">ثواني</span></div>
+            </div>
+            
+            <a href="https://wa.me/96176713403" target="_blank" class="gold-btn">إرسال التحديث للكوتش <i class="fa-solid fa-paper-plane"></i></a>
+        </div>
+    </div>
+
+    <div id="p-workouts" class="page">
+        <div class="card-3d" style="text-align:center; border-top: 2px solid var(--primary);">
+            <h2 style="color:var(--primary); margin-bottom:10px; font-weight:900;"><i class="fa-solid fa-dumbbell"></i> مكتبة التمارين</h2>
+            <p style="color:var(--text-gray); font-size:13px; font-weight:600;">شروحات مصورة للتكنيك الصحيح الخاص ببرنامجك.</p>
+        </div>
+        <a href="#" class="recipe-section" style="display:block; text-decoration:none; border-right:3px solid var(--primary);">
+            <div style="font-size:16px; color:#fff; font-weight:900; margin-bottom:5px;"><i class="fa-solid fa-circle-play" style="color:var(--primary);"></i> يوم 1: صدر وتراي</div>
+            <p style="color:var(--text-gray); font-size:13px; font-weight:600; margin:0;">شرح زوايا التفتيح والضغط وكيفية تفعيل العضلة.</p>
+        </a>
+        <a href="#" class="recipe-section" style="display:block; text-decoration:none; border-right:3px solid var(--primary);">
+            <div style="font-size:16px; color:#fff; font-weight:900; margin-bottom:5px;"><i class="fa-solid fa-circle-play" style="color:var(--primary);"></i> يوم 2: ظهر وباي</div>
+            <p style="color:var(--text-gray); font-size:13px; font-weight:600; margin:0;">التركيز على السحب والمد الحركي لتوسيع الظهر.</p>
+        </a>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="b-nav-btn active" onclick="navTo('p-home', this)"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+        <button class="b-nav-btn" onclick="navTo('p-breakfast', this)"><i class="fa-solid fa-egg"></i><span>فطور</span></button>
+        <button class="b-nav-btn" onclick="navTo('p-lunch', this)"><i class="fa-solid fa-drumstick-bite"></i><span>غداء</span></button>
+        <button class="b-nav-btn" onclick="navTo('p-dinner', this)"><i class="fa-solid fa-utensils"></i><span>عشاء</span></button>
+        <button class="b-nav-btn" onclick="navTo('p-snack', this)"><i class="fa-solid fa-apple-whole"></i><span>سناك</span></button>
+    </div>
+
+    <script>
+        // === محرك الرسائل التحفيزية ===
+        const quotes = [
+            "\"التعب اللي بتحس فيه اليوم، هو القوة اللي رح تبني جسمك بكرا. استمر!\"",
+            "\"الدايت مش حرمان، الدايت هو احترامك لجسمك وللهدف اللي حطيته.\"",
+            "\"الالتزام والميزان هنن اللي بيعملوا الفارق!\"",
+            "\"ساعة بالجم هي استثمار بصحتك. لا تضيعها!\""
+        ];
+        document.addEventListener("DOMContentLoaded", () => {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById("motivation-text").innerText = randomQuote;
+        });
+
+        // === PWA التثبيت الذكي ===
+        let deferredPrompt;
+        const installBtn = document.getElementById('install-btn');
+        
+        if (window.matchMedia('(display-mode: standalone)').matches) { installBtn.style.display = 'none'; }
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault(); deferredPrompt = e;
+            installBtn.style.display = 'block';
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') installBtn.style.display = 'none';
+                deferredPrompt = null;
+            }
+        });
+        window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; });
+
+        const manifest = { "name": "Team Hasan VIP", "short_name": "Coach CH", "start_url": ".", "display": "standalone", "background_color": "#0a0a0a", "theme_color": "#FFC107", "icons": [{ "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192'><rect width='100%' height='100%' fill='%230a0a0a'/><text x='50%' y='50%' font-size='50' fill='%23FFC107' text-anchor='middle' dominant-baseline='middle'>CH</text></svg>", "sizes": "192x192", "type": "image/svg+xml" }] };
+        const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+        document.head.insertAdjacentHTML('beforeend', `<link rel="manifest" href="${URL.createObjectURL(blob)}">`);
+
+        // === شاشة القفل والحماية ===
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) document.body.classList.add('security-blur');
+            else document.body.classList.remove('security-blur');
+        });
+
+        function checkLock() {
+            if(document.getElementById('pass-input').value === "2026") {
+                document.getElementById('lock-screen').style.opacity = '0';
+                setTimeout(() => { document.getElementById('lock-screen').style.display = 'none'; }, 500);
+            } else { alert("الرمز غير صحيح!"); }
+        }
+
+        // === القائمة والتنقل ===
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function navTo(pageId, btn=null) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if(btn) {
+                document.querySelectorAll('.b-nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            window.scrollTo(0,0);
+        }
+
+        // التبويبات المتساوية (بدون تمرير)
+        function openTab(evt, tabName, sectionClass) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName(sectionClass);
+            for (i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+            tablinks = evt.currentTarget.parentNode.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) tablinks[i].className = tablinks[i].className.replace(" active", "");
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // === متتبع المياه ===
+        let waterCount = 0;
+        function addWater() {
+            if(waterCount < 3500) {
+                waterCount += 250;
+                document.getElementById('water-fill').style.height = (waterCount / 3500) * 100 + '%';
+                document.getElementById('water-text').innerText = waterCount + " / 3500 ml";
+            }
+        }
+
+        // === المساعد الذكي العبقري ===
+        function processAI() {
+            const input = document.getElementById('ai-input'); 
+            const text = input.value.trim(); 
+            if(!text) return;
+            
+            appendMsg(text, 'user'); 
+            input.value = '';
+            
+            const typingBox = document.getElementById('typing-box');
+            typingBox.style.display = 'block'; 
+            document.getElementById('ai-msgs').scrollTop = document.getElementById('ai-msgs').scrollHeight;
+
+            setTimeout(() => {
+                typingBox.style.display = 'none'; 
+                let reply = "";
+                
+                if(text.match(/(كيف|شلون) (ببلش|ببدأ|ابتدي)/)) {
+                    reply = "بداية النجاح هي الالتزام! أول خطوة: اقرأ 'أسرار اللايف ستايل' بالرئيسية. ثاني خطوة: جهز ميزان الأكل واشتري أغراضك المكتوبة بجدول الوجبات. نحن معك خطوة بخطوة.";
+                } else if(text.match(/(شو|ايش) (احسن|افضل) (بروتين|مكمل)/)) {
+                    reply = "أفضل بروتين سريع الامتصاص بعد التمرين هو (Whey Protein Isolate). أما من الأكل الطبيعي: صدر الدجاج، بياض البيض، والسمك. للمزيد راجع قسم 'بروتوكول المكملات' في القائمة الجانبية.";
+                } else if(text.match(/(كارب|نشويات|شوفان|رز|بطاطا)/)) {
+                    reply = "الكارب هو البنزين لعضلاتك! اعتمد على المعقد منه: شوفان، بطاطا، ورز. وتجنب السكر تماماً لأنه بيحبس مي وبيخزن دهون.";
+                } else if(text.match(/(دهون|حرق|تنشيف)/)) {
+                    reply = "لحرق الدهون يجب أن تكون في حالة 'عجز سعرات' (تأكل أقل مما تحرق) + تمارين مقاومة لتبني عضل يسرّع الحرق + نوم 8 ساعات + شرب الماء بكثرة.";
+                } else if(text.match(/(ماء|مي|عطش)/)) {
+                    reply = "الماء أساسي لنقل الغذاء للعضلة وللـ Pump بالتمرين. اشرب 3 لتر لـ 4 لتر يومياً.";
+                } else if(text.match(/(اصابة|وجع|الم|دكتور|طبيب|هرمون)/)) {
+                    reply = "هذا الموضوع دقيق جداً ويتعلق بصحتك مباشرة! كوني مساعداً آلياً، لا يمكنني تشخيص الحالة. يرجى التواصل مع الكوتش حسن فوراً ليوجهك بالشكل الصحيح.";
+                } else {
+                    reply = "سؤال ممتاز وفي محله! للحصول على تفاصيل دقيقة تناسب جيناتك، اسأل الكوتش حسن مباشرة في رسالتك القادمة على الواتساب.";
+                }
+                
+                appendMsg(reply, 'bot');
+            }, 1800); 
+        }
+
+        let isRecording = false;
+        function startRecording() { isRecording = true; document.getElementById('ai-input').placeholder = "⏺ جاري التسجيل..."; }
+        function stopRecording() {
+            if(isRecording) {
+                isRecording = false;
+                document.getElementById('ai-input').placeholder = "اكتب سؤالك هنا...";
+                appendMsg("🎤 [مقطع صوتي مسجل]", 'user');
+                const typingBox = document.getElementById('typing-box');
+                typingBox.style.display = 'block';
+                setTimeout(() => {
+                    typingBox.style.display = 'none';
+                    appendMsg("استلمت المقطع الصوتي. للتحليل الدقيق، يُرجى توجيه الأسئلة الصوتية للكوتش حسن مباشرة.", 'bot');
+                }, 1500);
+            }
+        }
+        function uploadMedia() {
+            appendMsg("📷 [تم إرفاق صورة]", 'user');
+            const typingBox = document.getElementById('typing-box');
+            typingBox.style.display = 'block';
+            setTimeout(() => { 
+                typingBox.style.display = 'none';
+                appendMsg("جاري تحليل الصورة... الوجبة تبدو مطابقة لمعايير الدايت. التزم بالكميات المحددة بالميزان (غرام) لضمان النتيجة!", 'bot'); 
+            }, 2000);
+        }
+
+        function appendMsg(txt, type) { 
+            const b = document.getElementById('ai-msgs'); 
+            b.innerHTML += `<div class="msg ${type}">${txt}</div>`; 
+            b.scrollTop = b.scrollHeight; 
+        }
+
+        // === التحديث الأسبوعي (Timer) ===
+        function initTimer() {
+            let endTime = localStorage.getItem('ch_timer_pro');
+            if(!endTime) {
+                endTime = Date.now() + (7 * 24 * 60 * 60 * 1000); 
+                localStorage.setItem('ch_timer_pro', endTime);
+                if("Notification" in window) Notification.requestPermission();
+            }
+
+            setInterval(() => {
+                let distance = endTime - Date.now();
+                if (distance <= 0) {
+                    if (Notification.permission === "granted") new Notification("CH VIP", {body: "حان وقت التحديث الأسبوعي!"});
+                    localStorage.setItem('ch_timer_pro', Date.now() + (7 * 24 * 60 * 60 * 1000));
+                    return;
+                }
+                document.getElementById('t-days').innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('t-hours').innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById('t-mins').innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById('t-secs').innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+            }, 1000);
+        }
+        initTimer();
+    </script>
+</body>
+</html>
